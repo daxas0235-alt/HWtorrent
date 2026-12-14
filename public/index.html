@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HWtorrent</title>
+  <meta name="description" content="HWtorrent — лёгкий торрент-клиент с интерфейсом в стиле Windows 7 Aero">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/aero.css">
+</head>
+<body>
+  <div class="app" id="appWindow">
+    <header class="titlebar" id="titlebar">
+      <div class="tb-title">
+        <img src="/logo.svg" alt="" width="18" height="18">
+        <span>HWtorrent</span>
+        <em>торрент-клиент</em>
+      </div>
+      <div class="tb-controls">
+        <button class="tb-btn" id="winMin" type="button" title="Свернуть" aria-label="Свернуть">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 13h12"/></svg>
+        </button>
+        <button class="tb-btn" id="winMax" type="button" title="Развернуть" aria-label="Развернуть">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="6.5" y="6.5" width="11" height="11" rx="1"/></svg>
+        </button>
+        <button class="tb-btn close" id="winClose" type="button" title="Закрыть" aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <img class="brand-mark" src="/logo.svg" alt="" width="40" height="40">
+          <div class="brand-text">
+            <strong>HW<span>torrent</span></strong>
+            <small>торрент-клиент</small>
+          </div>
+        </div>
+
+        <button class="add-btn" id="addBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Добавить торрент</span>
+        </button>
+      </div>
+
+      <nav class="nav">
+        <div class="nav-group">
+          <div class="nav-title">Фильтры</div>
+          <button class="nav-item active" type="button" data-filter="all">
+            <span class="nav-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>
+            </span>
+            <span class="nav-label">Все</span>
+            <span class="nav-count" data-count="all">0</span>
+          </button>
+          <button class="nav-item" type="button" data-filter="downloading">
+            <span class="nav-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="m6 10 6 6 6-6"/><path d="M5 20h14"/></svg>
+            </span>
+            <span class="nav-label">Загружаются</span>
+            <span class="nav-count" data-count="downloading">0</span>
+          </button>
+          <button class="nav-item" type="button" data-filter="seeding">
+            <span class="nav-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V8"/><path d="m6 14 6-6 6 6"/><path d="M5 4h14"/></svg>
+            </span>
+            <span class="nav-label">Раздаются</span>
+            <span class="nav-count" data-count="seeding">0</span>
+          </button>
+          <button class="nav-item" type="button" data-filter="done">
+            <span class="nav-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <span class="nav-label">Завершённые</span>
+            <span class="nav-count" data-count="done">0</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-title">Категории</div>
+          <button class="nav-item" type="button" data-category="games">
+            <span class="nav-ico cat-games">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a5 5 0 0 1 4.8 6.4l-1.2 4A3 3 0 0 1 15.9 19l-1.3-1.7a2 2 0 0 0-1.6-.8h-2a2 2 0 0 0-1.6.8L8.1 19a3 3 0 0 1-4.7-1.6l-1.2-4A5 5 0 0 1 7 7Z"/><path d="M8 10v4M6 12h4"/><circle cx="16" cy="11" r=".8" fill="currentColor"/><circle cx="18" cy="13" r=".8" fill="currentColor"/></svg>
+            </span>
+            <span class="nav-label">Игры</span>
+            <span class="nav-count" data-count="games">0</span>
+          </button>
+          <button class="nav-item" type="button" data-category="movies">
+            <span class="nav-ico cat-movies">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 5v14M17 5v14M3 10h4M3 15h4M17 10h4M17 15h4"/></svg>
+            </span>
+            <span class="nav-label">Фильмы</span>
+            <span class="nav-count" data-count="movies">0</span>
+          </button>
+          <button class="nav-item" type="button" data-category="software">
+            <span class="nav-ico cat-software">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+            </span>
+            <span class="nav-label">Софт</span>
+            <span class="nav-count" data-count="software">0</span>
+          </button>
+          <button class="nav-item" type="button" data-category="other">
+            <span class="nav-ico cat-other">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>
+            </span>
+            <span class="nav-label">Другое</span>
+            <span class="nav-count" data-count="other">0</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="speed-card">
+          <div class="speed-card-top">
+            <span>Скорость</span>
+            <span class="live"><i></i>live</span>
+          </div>
+          <div class="speed-values">
+            <span class="down"><i>↓</i><b id="sbDown">0 Б/с</b></span>
+            <span class="up"><i>↑</i><b id="sbUp">0 Б/с</b></span>
+          </div>
+          <canvas id="speedChart" height="54"></canvas>
+        </div>
+        <div class="sys-row">
+          <span class="led" id="dhtLed"></span>
+          <span id="dhtText">DHT</span>
+          <span class="sys-sep">·</span>
+          <span>порт <b id="portText">—</b></span>
+          <button class="icon-btn" id="settingsBtn" type="button" title="Настройки" aria-label="Настройки">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="main-head">
+        <div class="head-text">
+          <h1 id="viewTitle">Все торренты</h1>
+          <p id="viewSub">Пока пусто</p>
+        </div>
+        <div class="head-right">
+          <div class="speed-pill mono">
+            <span class="down">↓ <b id="topDown">0 Б/с</b></span>
+            <span class="up">↑ <b id="topUp">0 Б/с</b></span>
+          </div>
+          <button class="icon-btn add-quick" id="addBtnTop" type="button" title="Добавить торрент" aria-label="Добавить торрент">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div id="list" class="list"></div>
+
+      <div id="noMatch" class="no-match" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <span>В этой категории пока ничего нет</span>
+      </div>
+
+      <section id="empty" class="empty">
+        <div class="empty-mark"><img src="/logo.svg" alt="" width="66" height="66"></div>
+        <h2>Пока нет загрузок</h2>
+        <p>Добавьте magnet-ссылку или бросьте <b>.torrent</b>-файл — загрузка появится здесь.</p>
+        <button class="btn primary" id="emptyAdd" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          Добавить торрент
+        </button>
+      </section>
+    </main>
+
+  <div class="sheet-dismiss" id="sheetDismiss" hidden></div>
+  <section class="detail" id="detail" hidden aria-label="Детали торрента">
+    <div class="detail-inner">
+      <header class="detail-head">
+        <div class="cat-tile" id="dCat"></div>
+        <div class="detail-title">
+          <h2 id="dName"></h2>
+          <button class="hash-btn mono" id="dHash" type="button" title="Скопировать инфохеш"></button>
+        </div>
+        <div class="detail-actions">
+          <button class="btn ghost" id="dPause" type="button"></button>
+          <button class="icon-btn" id="dFolder" type="button" title="Открыть папку" aria-label="Открыть папку">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4L11 8h8.5A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>
+          </button>
+          <button class="icon-btn" id="dClose" type="button" title="Закрыть" aria-label="Закрыть">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="detail-status">
+        <div class="dbar"><div class="dfill" id="dFill"></div></div>
+        <div class="dstats mono">
+          <span id="dSize"></span>
+          <span id="dSpeed"></span>
+          <span id="dPeers"></span>
+          <span id="dEta"></span>
+        </div>
+      </div>
+
+      <div class="tabs" id="dTabs">
+        <button type="button" data-tab="files" class="active">Файлы</button>
+        <button type="button" data-tab="peers">Пиры <span class="tab-count" id="tabPeers">0</span></button>
+        <button type="button" data-tab="trackers">Трекеры <span class="tab-count" id="tabTrackers">0</span></button>
+        <button type="button" data-tab="info">Инфо</button>
+      </div>
+
+      <div class="tab-body" id="dBody"></div>
+    </div>
+  </section>
+  </div>
+
+  <footer class="taskbar" id="taskbar">
+    <div class="start-wrap">
+      <button class="start-orb" id="startOrb" type="button" title="Пуск" aria-label="Пуск">
+        <img src="/logo.svg" alt="">
+      </button>
+      <div class="start-menu" id="startMenu" hidden>
+        <div class="start-head">
+          <img src="/logo.svg" alt="" width="36" height="36">
+          <div><b>HWtorrent</b><span>локальный торрент-клиент</span></div>
+        </div>
+        <div class="start-list">
+          <button type="button" data-start="open"><span class="sm-ico">▣</span>Открыть HWtorrent</button>
+          <button type="button" data-start="add"><span class="sm-ico">＋</span>Добавить торрент</button>
+          <button type="button" data-start="wall"><span class="sm-ico">▧</span>Обои и оформление</button>
+        </div>
+        <div class="start-foot">Windows 7 Aero · HWtorrent v1.0</div>
+      </div>
+    </div>
+    <button class="task-app active" id="taskApp" type="button" title="HWtorrent">
+      <img src="/logo.svg" alt="" width="22" height="22">
+      <span>HWtorrent</span>
+    </button>
+    <div class="task-spacer"></div>
+    <div class="task-clock">
+      <b id="taskTime">--:--</b>
+      <span id="taskDate"></span>
+    </div>
+    <button class="show-desktop" id="showDesktop" type="button" title="Свернуть окно" aria-label="Свернуть окно"></button>
+  </footer>
+
+  <dialog id="addDialog" class="dialog add-dialog">
+    <form id="addForm" method="dialog">
+      <header class="dialog-head">
+        <div>
+          <h2>Добавить торрент</h2>
+          <p>Magnet-ссылка, ссылка на .torrent или файл с диска</p>
+        </div>
+        <button class="icon-btn" id="addClose" type="button" title="Закрыть" aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+
+      <div class="magnet-row">
+        <svg class="magnet-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v7a6 6 0 0 0 12 0V4"/><path d="M6 8h4M14 8h4M6 4h4M14 4h4"/></svg>
+        <input id="magnetInput" type="text" spellcheck="false" placeholder="magnet:?xt=urn:btih:…">
+        <button class="btn primary" type="submit" id="addSubmit">Добавить</button>
+      </div>
+
+      <div class="or"><span>или</span></div>
+
+      <button class="dropzone" id="dropzone" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+        <b>Перетащите .torrent сюда</b>
+        <span>или нажмите, чтобы выбрать файл</span>
+      </button>
+      <input type="file" id="fileInput" accept=".torrent,application/x-bittorrent" multiple hidden>
+      <p class="dialog-hint">Файл также можно бросить в любое место окна.</p>
+    </form>
+  </dialog>
+
+  <dialog id="settingsDialog" class="dialog settings-dialog">
+    <form id="settingsForm" method="dialog">
+      <header class="dialog-head">
+        <div>
+          <h2>Настройки</h2>
+          <p>Локальный клиент · применяется сразу</p>
+        </div>
+        <button class="icon-btn" id="settingsClose" type="button" title="Закрыть" aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+
+      <div class="settings-block">
+        <div class="block-title">Язык / Language</div>
+        <label class="field">
+          <span>Язык интерфейса</span>
+          <select id="setLang">
+            <option value="ru">Русский</option>
+            <option value="en">English</option>
+            <option value="uk">Українська</option>
+            <option value="de">Deutsch</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="settings-block">
+        <div class="block-title">Оформление</div>
+        <label class="field">
+          <span>Обои рабочего стола</span>
+          <div class="wallpaper-grid" id="wallpaperGrid"></div>
+        </label>
+        <div class="row2">
+          <label class="field">
+            <span>Размытие обоев <b id="blurVal">2 px</b></span>
+            <input type="range" id="setBlur" min="0" max="18" step="1" value="2">
+          </label>
+          <label class="field">
+            <span>Затемнение <b id="dimVal">15%</b></span>
+            <input type="range" id="setDim" min="0" max="70" step="5" value="15">
+          </label>
+        </div>
+      </div>
+
+      <div class="block-title">Загрузки</div>
+      <label class="field">
+        <span>Папка загрузок</span>
+        <input id="setPath" type="text" spellcheck="false" placeholder="C:\Users\…\Downloads\HWtorrent">
+      </label>
+
+      <div class="row2">
+        <label class="field">
+          <span>Лимит скачивания, КБ/с</span>
+          <input id="setDown" type="number" min="0" step="10" placeholder="0 — без лимита">
+        </label>
+        <label class="field">
+          <span>Лимит отдачи, КБ/с</span>
+          <input id="setUp" type="number" min="0" step="10" placeholder="0 — без лимита">
+        </label>
+      </div>
+
+      <p class="dialog-hint">0 КБ/с — без ограничения. Новые торренты сохраняются в указанную папку, активные продолжают качаться на месте.</p>
+      <p class="dialog-hint mono" id="versionText"></p>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="settingsCancel">Отмена</button>
+        <button type="submit" class="btn primary" id="settingsSave">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="menu" class="menu" hidden>
+    <button type="button" data-act="remove-soft">Убрать из списка</button>
+    <button type="button" data-act="remove-hard" class="danger">Удалить торрент и файлы</button>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <div id="dropOverlay" class="drop-overlay">
+    <div class="drop-card">
+      <img src="/logo.svg" alt="" width="54" height="54">
+      <b>Отпустите, чтобы добавить торрент</b>
+      <span>.torrent или magnet-ссылка</span>
+    </div>
+  </div>
+
+  <script src="/i18n.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>

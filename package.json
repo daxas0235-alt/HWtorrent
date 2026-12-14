@@ -1,0 +1,52 @@
+{
+  "name": "hwtorrent",
+  "version": "1.0.0",
+  "private": true,
+  "author": "HWtorrent",
+  "description": "HWtorrent — лёгкий торрент-клиент для Windows в стиле Aero",
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "desktop": "electron .",
+    "dist": "electron-builder --win portable --x64"
+  },
+  "build": {
+    "appId": "com.hwtorrent.app",
+    "productName": "HWtorrent",
+    "asar": false,
+    "npmRebuild": false,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "desktop/**/*",
+      "public/**/*",
+      "pictures/**/*",
+      "server.js",
+      "package.json"
+    ],
+    "win": {
+      "icon": "public/icon.png",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "HWtorrent-${version}-portable.exe"
+    }
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "webtorrent": "^3.0.21"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "sharp": "^0.35.6"
+  }
+}
